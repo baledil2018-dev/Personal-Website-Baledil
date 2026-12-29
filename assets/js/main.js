@@ -77,25 +77,6 @@ accordionItems.forEach((item) => {
 
 
 
-/*=============== TESTIMONIALS SWIPER ===============*/
-const swiper = new Swiper(".testimonials-swiper", {
-  loop: true,
-  speed: 1000,
-  slidesPerView: 2,
-  spaceBetween: 20,
-  breakpointsBase: "container", // breakpoints measure the slider, not the window
-  navigation: {
-    nextEl: ".next-btn",
-    prevEl: ".prev-btn",
-  },
-  breakpoints: {
-    600: { slidesPerView: 2, spaceBetween: 20 },
-    950: { slidesPerView: 3, spaceBetween: 24 },
-  },
-});
-
-/*==================== DARK LIGHT THEME ====================*/
-
 /*==================== SCROLL REVEAL ANIMATION ====================*/
 if (typeof ScrollReveal !== "undefined") {
   const sr = ScrollReveal({
