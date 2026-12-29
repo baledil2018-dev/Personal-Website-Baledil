@@ -97,6 +97,7 @@ img {
 }
 .main {
   background-color: var(--body-color);
+  /* max-width: 100%; */
   max-width: 860px;
   /* height: 100vh; */
   margin-inline: auto;
@@ -109,7 +110,27 @@ img {
   z-index: -10;
   background: url("../img/background.png") repeat 0 0;
   animation: bgscroll 0.9s linear infinite;
+
+  /* .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 20px 5%;
+    box-sizing: border-box;
+  } */
 }
+
+/* * {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+} */
 
 @keyframes bgscroll {
   0% {
@@ -780,111 +801,7 @@ img {
   color: var(--text-color);
 }
 
-/* =============== TESTIMONIALS =============== */
 
-.testimonials-wrapper {
-  position: relative; /* anchors the arrow buttons */
-  padding-inline: 4rem; /* room for the arrows on both sides */
-}
-
-.testimonials-swiper {
-  width: 100%;
-  overflow: hidden;
-}
-
-.testimonials-swiper .swiper-slide {
-  height: auto; /* equal-height cards */
-}
-
-.testimonial-card {
-  border: 2px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-}
-
-.testimonial-content {
-  flex: 1; /* pushes the author row to the bottom */
-  padding: 1.25rem 1.25rem 2.5rem;
-}
-
-.testimonial-title,
-.testimonial-name,
-.testimonial-country {
-  font-weight: var(--font-medium);
-}
-
-.testimonial-title {
-  font-size: 1.125rem;
-  margin-block: 1.5rem 0.75rem;
-}
-
-.testimonial-description {
-  font-size: 1rem;
-  margin: 0;
-}
-
-.testimonial-name {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.testimonial-author {
-  border-top: 2px solid var(--container-color);
-  padding: 1.25rem;
-  display: flex;
-  align-items: center;
-  column-gap: 1.25rem;
-}
-
-.testimonial-country {
-  font-size: var(--small-font-size);
-}
-
-/* Arrow buttons */
-.prev-btn,
-.next-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 50px;
-  aspect-ratio: 1 / 1;
-  border: 2px dashed var(--border-color);
-  background-color: var(--body-color, #000);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: border 0.3s ease-in-out;
-}
-
-.prev-btn:hover,
-.next-btn:hover {
-  border-color: var(--text-color);
-}
-
-.prev-btn img,
-.next-btn img {
-  filter: invert(1);
-}
-
-.prev-btn {
-  left: 0;
-}
-.next-btn {
-  right: 0;
-}
-
-@media (max-width: 640px) {
-  .testimonials-wrapper {
-    padding-inline: 0;
-  }
-  .prev-btn {
-    left: -10px;
-  }
-  .next-btn {
-    right: -10px;
-  }
-}
 
 /*=============== RESUME ===============*/
 
@@ -1201,4 +1118,131 @@ a.contact-card:hover {
 .button:hover {
   transform: translateY(-3px);
   opacity: 0.9;
+}
+
+/* .main {
+  background-color: var(--body-color);
+  width: 95%;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+} */
+
+/* tablet resposive */
+@media screen and (max-width: 992px) {
+  .main {
+    width: 100%;
+  }
+
+  .section {
+    padding: 2.5rem 2rem;
+  }
+
+  .about-container {
+    grid-template-columns: 250px 1fr;
+    column-gap: 2rem;
+  }
+
+  .skill-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-title {
+    font-size: 3rem;
+  }
+
+  .home-title span {
+    left: 300px;
+  }
+}
+
+/* small device responsive  */
+@media screen and (max-width: 480px) {
+  .home-title {
+    font-size: 1.8rem;
+    left: 10px;
+  }
+
+  .home-title span {
+    left: 125px;
+  }
+
+  .home-item {
+    font-size: 0.75rem;
+  }
+
+  .home-description {
+    font-size: 1rem;
+  }
+
+  .home-subtitle {
+    font-size: 1.5rem;
+  }
+
+  .section-subtitle span {
+    font-size: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .about-data,
+  .skill-items {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+  .main {
+    width: 100%;
+    padding-inline: 0.75rem;
+  }
+
+  .section {
+    padding: 2rem 1rem;
+  }
+
+  .home-title {
+    font-size: 2.5rem;
+    left: 20px;
+    top: 60px;
+  }
+
+  .home-title span {
+    left: 190px;
+  }
+
+  .home-profile::after {
+    width: 180px;
+  }
+
+  .home-list {
+    right: 0;
+  }
+
+  .home-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-container,
+  .about-container,
+  .contact-container,
+  .interest-items {
+    grid-template-columns: 1fr;
+  }
+
+  .about-data,
+  .skill-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio-container {
+    column-count: 1;
+  }
+
+  .footer {
+    padding: 2rem 1rem;
+  }
 }
